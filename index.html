@@ -3,14 +3,503 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content=" Portifólio Currícular de Gabriel Bhaywan">
+  <meta name="description" content="Portfólio Curricular de Gabriel Bhaywan — Técnico em Informática em Santa Rita-PB.">
   <meta name="geo.region" content="BR-PB">
   <meta name="geo.placename" content="Santa Rita, Paraíba">
-  <title>Currículo | GabrielBhaywan</title>
-    <link rel="stylesheet" href="css/style.css">
+  <title>Currículo | Gabriel Bhaywan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
 </head>
 <body>
-    <h1>
-        Site Portifoli/Currículo em andamento 
-    </h1>
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
+
+  <header class="site-header" id="topo">
+    <div class="container header-inner">
+      <a class="site-logo" href="#inicio" aria-label="Gabriel Bhaywan — Início">
+        GABRIEL<span class="logo-dot" aria-hidden="true">.</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navegação principal">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="#inicio" aria-current="page">Início</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#competencias">Competências</a></li>
+          <li><a href="#experiencias">Experiências</a></li>
+          <li><a href="#educacao">Educação</a></li>
+          <li><a href="#gostos">Gostos</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+
+      <button class="btn btn-primary header-cta" type="button" id="print-cv-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        <span>Baixar CV</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="conteudo-principal">
+    <!-- HERO -->
+    <section class="hero-section" id="inicio">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Disponível para Oportunidades</span>
+          </div>
+
+          <h1 class="hero-title">
+            Olá, eu sou <span class="accent-text">Gabriel Bhaywan</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Técnico em Informática | Jovem em Início de Carreira
+          </p>
+
+          <p class="hero-description">
+            Jovem em início de carreira com conhecimento em ferramentas digitais, linguagens de programação e informática básica. Perfil responsável, profissional e focado em ampliar conhecimentos e contribuir com dedicação.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#experiencias">
+              <span>Ver Experiências</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="btn btn-outline" href="#contato">Entrar em Contato</a>
+          </div>
+
+          <ul class="social-links" aria-label="Links de contato rápido">
+            <li>
+              <a class="social-icon" href="mailto:Bhaywan700@gmail.com" aria-label="Enviar e-mail para Bhaywan700@gmail.com" title="E-mail">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a class="social-icon" href="tel:+5583994212334" aria-label="Ligar para (83) 994212334" title="Telefone">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a class="social-icon" href="https://gabrielbhaywan.github.io/Curriculo/" target="_blank" rel="noopener noreferrer" aria-label="Acessar site pessoal" title="Portfólio Web">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+                  <path d="M2 12h20"></path>
+                </svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero-visual">
+          <div class="portrait-backdrop" aria-hidden="true"></div>
+
+          <div class="portrait-frame">
+            <img
+              src="img/foto.jpg"
+              alt="Foto de perfil de Gabriel Bhaywan"
+              class="portrait-img"
+              width="340"
+              height="380"
+              onerror="this.hidden=true; this.nextElementSibling.hidden=false;"
+            >
+            <div class="portrait-fallback" hidden>
+              <span class="portrait-initials" aria-hidden="true">GB</span>
+              <span class="portrait-caption">Gabriel Bhaywan</span>
+            </div>
+          </div>
+
+          <div class="floating-badge badge-left">
+            <span class="floating-icon" aria-hidden="true">&lt;/&gt;</span>
+            <div>
+              <strong>Informática</strong>
+              <span>Sistemas &amp; Código</span>
+            </div>
+          </div>
+
+          <div class="floating-badge badge-right">
+            <span class="floating-icon" aria-hidden="true">♫</span>
+            <div>
+              <strong>Aprender</strong>
+              <span>Praticar · Evoluir</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section class="section" id="sobre">
+      <div class="container about-grid">
+        <div class="about-text">
+          <p class="eyebrow">SOBRE MIM</p>
+          <h2 class="section-title">
+            Conheça um pouco <span class="accent-text">sobre mim</span>
+          </h2>
+
+          <p class="body-text">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+          </p>
+          <p class="body-text">
+            Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+          </p>
+
+          <a class="btn btn-primary" href="#competencias">
+            <span>Ver Competências</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+
+        <div class="info-cards-grid">
+          <article class="info-card">
+            <span class="info-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </span>
+            <div class="info-body">
+              <span class="info-label">Nome</span>
+              <strong class="info-value">Gabriel Bhaywan</strong>
+            </div>
+          </article>
+
+          <article class="info-card">
+            <span class="info-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+            </span>
+            <div class="info-body">
+              <span class="info-label">E-mail</span>
+              <strong class="info-value">Bhaywan700@gmail.com</strong>
+            </div>
+          </article>
+
+          <article class="info-card">
+            <span class="info-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+            </span>
+            <div class="info-body">
+              <span class="info-label">Localização</span>
+              <strong class="info-value">Santa Rita-PB</strong>
+            </div>
+          </article>
+
+          <article class="info-card">
+            <span class="info-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+            </span>
+            <div class="info-body">
+              <span class="info-label">Telefone</span>
+              <strong class="info-value">(83) 994212334</strong>
+            </div>
+          </article>
+
+          <article class="info-card">
+            <span class="info-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+              </svg>
+            </span>
+            <div class="info-body">
+              <span class="info-label">Formação</span>
+              <strong class="info-value">Técnico em Informática (2026)</strong>
+            </div>
+          </article>
+
+          <article class="info-card">
+            <span class="info-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+                <path d="M2 12h20"></path>
+              </svg>
+            </span>
+            <div class="info-body">
+              <span class="info-label">Instituição</span>
+              <strong class="info-value">ECIT Enéas Carvalho</strong>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPETÊNCIAS -->
+    <section class="section section-tinted" id="competencias">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <p class="eyebrow">MINHAS COMPETÊNCIAS</p>
+            <h2 class="section-title">
+              Competências <span class="accent-text">Técnicas &amp; Pessoais</span>
+            </h2>
+          </div>
+          <p class="section-aside">
+            Conhecimentos em informática, ferramentas de escritório, programação e habilidades interpessoais aplicadas ao ambiente profissional.
+          </p>
+        </div>
+
+        <ul class="skills-list">
+          <li class="skill-pill">
+            <span class="skill-badge" aria-hidden="true">W</span>
+            <span>Word, Excel e PowerPoint</span>
+          </li>
+          <li class="skill-pill">
+            <span class="skill-badge" aria-hidden="true">SI</span>
+            <span>Sistemas Informatizados</span>
+          </li>
+          <li class="skill-pill">
+            <span class="skill-badge" aria-hidden="true">&lt;/&gt;</span>
+            <span>Linguagens de Programação</span>
+          </li>
+          <li class="skill-pill">
+            <span class="skill-badge" aria-hidden="true">PC</span>
+            <span>Informática Básica</span>
+          </li>
+          <li class="skill-pill">
+            <span class="skill-badge" aria-hidden="true">FD</span>
+            <span>Ferramentas Digitais</span>
+          </li>
+          <li class="skill-pill">
+            <span class="skill-badge" aria-hidden="true">DL</span>
+            <span>Digitalização de Livros</span>
+          </li>
+          <li class="skill-pill">
+            <span class="skill-badge" aria-hidden="true">OP</span>
+            <span>Organização de Planilhas</span>
+          </li>
+          <li class="skill-pill">
+            <span class="skill-badge" aria-hidden="true">TE</span>
+            <span>Trabalho em Equipe</span>
+          </li>
+          <li class="skill-pill">
+            <span class="skill-badge" aria-hidden="true">RP</span>
+            <span>Responsabilidade</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- EXPERIÊNCIAS -->
+    <section class="section" id="experiencias">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <p class="eyebrow">CARREIRA</p>
+            <h2 class="section-title">
+              Minhas <span class="accent-text">Experiências</span>
+            </h2>
+          </div>
+          <p class="section-aside">
+            Vivência prática em ambiente administrativo e cartorário, com foco em organização digital e apoio operacional.
+          </p>
+        </div>
+
+        <div class="experience-grid">
+          <article class="experience-card">
+            <div class="experience-visual" aria-hidden="true">
+              <div class="exp-badge-box">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                  <polyline points="10 9 9 9 8 9"></polyline>
+                </svg>
+                <span>Estágio Cartorário</span>
+              </div>
+            </div>
+
+            <div class="experience-body">
+              <div class="experience-top">
+                <h3 class="experience-title">2° Tabelionato de Notas de Santa Rita-PB</h3>
+                <span class="tag-pill">Estágio</span>
+              </div>
+
+              <p class="experience-period">
+                03 de agosto de 2026 a 04 de dezembro de 2026
+              </p>
+
+              <p class="experience-summary">
+                Atuação como estagiário no 2° Tabelionato de Notas de Santa Rita-PB, contribuindo para a modernização e organização do acervo documental e controle interno.
+              </p>
+
+              <ul class="experience-bullets">
+                <li>Responsável pela digitalização de livros e preservação digital de registros.</li>
+                <li>Organização, atualização e conferência de planilhas administrativas.</li>
+                <li>Apoio operacional utilizando sistemas informatizados e ferramentas digitais.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCAÇÃO & GOSTOS -->
+    <section class="section section-tinted" id="educacao">
+      <div class="container two-col-section">
+        <div>
+          <p class="eyebrow">EDUCAÇÃO</p>
+          <h2 class="section-title">
+            Minha <span class="accent-text">Formação</span>
+          </h2>
+
+          <div class="stack-cards">
+            <article class="edu-card">
+              <span class="edu-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                  <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                </svg>
+              </span>
+              <div class="edu-info">
+                <div class="edu-head">
+                  <h3>Técnico em Informática</h3>
+                  <span class="edu-year">2026</span>
+                </div>
+                <p>ECIT Enéas Carvalho</p>
+                <span class="edu-note">Formação técnica voltada a programação, sistemas e ferramentas digitais.</span>
+              </div>
+            </article>
+
+            <article class="edu-card">
+              <span class="edu-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
+                </svg>
+              </span>
+              <div class="edu-info">
+                <div class="edu-head">
+                  <h3>Ensino Médio Completo</h3>
+                  <span class="edu-year">2026</span>
+                </div>
+                <p>ECIT Enéas Carvalho</p>
+                <span class="edu-note">Conclusão do ensino médio integrado à formação técnica.</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div id="gostos">
+          <p class="eyebrow">INTERESSES PESSOAIS</p>
+          <h2 class="section-title">
+            Meus <span class="accent-text">Gostos</span>
+          </h2>
+
+          <div class="stack-cards">
+            <article class="hobby-card">
+              <span class="edu-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                  <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                  <path d="M2 2l7.586 7.586"></path>
+                  <circle cx="11" cy="11" r="2"></circle>
+                </svg>
+              </span>
+              <div class="edu-info">
+                <h3>Desenhar</h3>
+                <p>
+                  Prática criativa que estimula a observação, a atenção aos detalhes, a paciência e o senso estético — habilidades que também contribuem para a organização visual e resolução de problemas.
+                </p>
+              </div>
+            </article>
+
+            <article class="hobby-card">
+              <span class="edu-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 18V5l12-2v13"></path>
+                  <circle cx="6" cy="18" r="3"></circle>
+                  <circle cx="18" cy="16" r="3"></circle>
+                </svg>
+              </span>
+              <div class="edu-info">
+                <h3>Tocar Violão</h3>
+                <p>
+                  Atividade musical que desenvolve disciplina, coordenação motora, concentração e sensibilidade rítmica, reforçando o hábito de aprender continuamente por meio da prática constante.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO / CTA -->
+    <section class="section cta-section" id="contato">
+      <div class="container">
+        <div class="cta-banner">
+          <div class="cta-text">
+            <h2 class="section-title">
+              Vamos Trabalhar <span class="accent-text">Juntos</span>
+            </h2>
+            <p class="body-text">
+              Estou em busca de oportunidades para crescer profissionalmente em Santa Rita-PB e região. Entre em contato por e-mail ou telefone.
+            </p>
+            <p class="cta-meta">
+              <strong>Telefone:</strong> (83) 994212334 &bull; <strong>Localização:</strong> Santa Rita-PB
+            </p>
+          </div>
+
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="mailto:Bhaywan700@gmail.com">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              <span>Enviar E-mail</span>
+            </a>
+            <a class="btn btn-outline" href="https://wa.me/5583994212334" target="_blank" rel="noopener noreferrer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+              <span>(83) 994212334</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Gabriel Bhaywan &mdash; Santa Rita-PB.</p>
+      <a href="#topo">Voltar ao topo &uarr;</a>
+    </div>
+  </footer>
 </body>
+</html>
