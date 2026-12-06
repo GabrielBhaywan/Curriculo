@@ -13,10 +13,10 @@
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
 </head>
-<body>
+<body id="topo">
   <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
 
-  <header class="site-header" id="topo">
+  <header class="site-header">
     <div class="container header-inner">
       <a class="site-logo" href="#inicio" aria-label="Gabriel Bhaywan — Início">
         GABRIEL<span class="logo-dot" aria-hidden="true">.</span>
@@ -65,17 +65,12 @@
     <section class="hero-section" id="inicio">
       <div class="container hero-grid">
         <div class="hero-content">
-          <div class="status-pill">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span>Disponível para Oportunidades</span>
-          </div>
-
           <h1 class="hero-title">
             Olá, eu sou <span class="accent-text">Gabriel Bhaywan</span>
           </h1>
 
           <p class="hero-subtitle">
-            Técnico em Informática | Jovem em Início de Carreira
+            Jovem em Início de Carreira
           </p>
 
           <p class="hero-description">
@@ -118,40 +113,7 @@
           </ul>
         </div>
 
-        <div class="hero-visual">
-          <div class="portrait-backdrop" aria-hidden="true"></div>
-
-          <div class="portrait-frame">
-            <img
-              src="img/foto.jpg"
-              alt="Foto de perfil de Gabriel Bhaywan"
-              class="portrait-img"
-              width="340"
-              height="380"
-              onerror="this.hidden=true; this.nextElementSibling.hidden=false;"
-            >
-            <div class="portrait-fallback" hidden>
-              <span class="portrait-initials" aria-hidden="true">GB</span>
-              <span class="portrait-caption">Gabriel Bhaywan</span>
-            </div>
-          </div>
-
-          <div class="floating-badge badge-left">
-            <span class="floating-icon" aria-hidden="true">&lt;/&gt;</span>
-            <div>
-              <strong>Informática</strong>
-              <span>Sistemas &amp; Código</span>
-            </div>
-          </div>
-
-          <div class="floating-badge badge-right">
-            <span class="floating-icon" aria-hidden="true">♫</span>
-            <div>
-              <strong>Aprender</strong>
-              <span>Praticar · Evoluir</span>
-            </div>
-          </div>
-        </div>
+        <div class="hero-visual" aria-hidden="true"></div>
       </div>
     </section>
 

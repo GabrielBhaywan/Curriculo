@@ -107,3 +107,14 @@ if (sections.length > 0 && "IntersectionObserver" in window) {
 printBtn?.addEventListener("click", () => {
   window.print();
 });
+
+document.querySelectorAll('a[href="#topo"]').forEach((link) => {
+  link.addEventListener("click", (event) => {
+    event.preventDefault();
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({
+      top: 0,
+      behavior: prefersReducedMotion ? "auto" : "smooth",
+    });
+  });
+});
