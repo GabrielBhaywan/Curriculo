@@ -1,3 +1,6 @@
+/* ==========================================================================
+   VARIÁVEIS E CONFIGURAÇÕES GLOBAIS
+   ========================================================================== */
 :root {
   --bg: #ffffff;
   --surface: #ffffff;
@@ -92,7 +95,9 @@ a {
   color: var(--accent-text);
 }
 
-/* ---------------- HEADER & NAVBAR ---------------- */
+/* ==========================================================================
+   CABEÇALHO E NAVEGAÇÃO
+   ========================================================================== */
 .site-header {
   position: sticky;
   inset-block-start: 0;
@@ -109,7 +114,7 @@ a {
 .header-inner {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.75rem 1rem;
   padding-block: 0.9rem;
 }
 
@@ -253,7 +258,9 @@ a {
   }
 }
 
-/* ---------------- BUTTONS ---------------- */
+/* ==========================================================================
+   BOTÕES
+   ========================================================================== */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -300,7 +307,9 @@ a {
   font-size: 0.88rem;
 }
 
-/* ---------------- HERO ---------------- */
+/* ==========================================================================
+   HERO (INÍCIO)
+   ========================================================================== */
 .hero-section {
   position: relative;
   padding-block: clamp(2.5rem, 5vw, 4.5rem);
@@ -377,11 +386,11 @@ a {
 
 .social-icon:hover {
   border-color: var(--accent);
-  color: var(--accent-text);
+  color: var(--accent-text-sm);
   transform: translateY(-2px);
 }
 
-/* HERO VISUAL (espaço reservado em branco para conteúdo futuro) */
+/* Espaço reservado em branco à direita do hero para conteúdo futuro */
 .hero-visual {
   min-block-size: 16rem;
 }
@@ -392,7 +401,9 @@ a {
   }
 }
 
-/* ---------------- SECTIONS ---------------- */
+/* ==========================================================================
+   SEÇÕES GERAIS
+   ========================================================================== */
 .section {
   padding-block: clamp(3rem, 5vw, 4.5rem);
 }
@@ -455,17 +466,25 @@ a {
   font-size: 0.92rem;
 }
 
-/* ---------------- SOBRE ---------------- */
+.section-actions {
+  display: flex;
+  justify-content: flex-start;
+  margin-block-start: 1.75rem;
+}
+
+/* ==========================================================================
+   SOBRE MIM
+   ========================================================================== */
 .about-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 2.25rem;
-  align-items: center;
+  align-items: start;
 }
 
-@media (min-width: 54rem) {
+@media (min-width: 58rem) {
   .about-grid {
-    grid-template-columns: 1fr 1.05fr;
+    grid-template-columns: 1fr 1.1fr;
     gap: 3rem;
   }
 }
@@ -476,15 +495,22 @@ a {
 
 .info-cards-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-  gap: 1rem;
+  grid-template-columns: 1fr;
+  gap: 1.1rem;
+}
+
+@media (min-width: 34rem) {
+  .info-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .info-card {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
-  padding: 1rem 1.1rem;
+  gap: 1rem;
+  padding: 1.35rem 1.4rem;
+  min-block-size: 5.75rem;
   border-radius: var(--radius-md);
   background: var(--surface);
   border: 1px solid var(--border);
@@ -492,15 +518,21 @@ a {
   min-inline-size: 0;
 }
 
+.info-card--wide {
+  grid-column: 1 / -1;
+  align-items: flex-start;
+  padding: 1.5rem;
+}
+
 .info-icon {
   flex-shrink: 0;
   display: grid;
   place-items: center;
-  inline-size: 2.5rem;
-  block-size: 2.5rem;
+  inline-size: 2.9rem;
+  block-size: 2.9rem;
   border-radius: var(--radius-sm);
   background-color: var(--tint-bg);
-  color: var(--accent-text);
+  color: var(--accent-text-sm);
 }
 
 .info-body {
@@ -509,54 +541,92 @@ a {
 
 .info-label {
   display: block;
-  font-size: 0.78rem;
+  font-size: 0.82rem;
+  font-weight: 600;
   color: var(--text-muted);
+  margin-block-end: 0.15rem;
 }
 
 .info-value {
   display: block;
-  font-size: 0.92rem;
+  font-size: 1rem;
   font-weight: 700;
+  line-height: 1.35;
   overflow-wrap: anywhere;
 }
 
-/* ---------------- COMPETÊNCIAS ---------------- */
-.skills-list {
+.info-subtext {
+  display: block;
+  margin-block-start: 0.25rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--accent-text-sm);
+}
+
+/* ==========================================================================
+   COMPETÊNCIAS TÉCNICAS & PESSOAIS
+   ========================================================================== */
+.skills-grid {
   list-style: none;
   margin: 0;
   padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr));
+  gap: 1rem;
+}
+
+.skill-card {
   display: flex;
-  flex-wrap: wrap;
-  flex-wrap: balance;
-  gap: 0.85rem;
-}
-
-.skill-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  padding: 0.72rem 1.1rem;
-  border-radius: var(--radius-sm);
+  align-items: flex-start;
+  gap: 0.95rem;
+  padding: 1.25rem;
+  border-radius: var(--radius-md);
   background-color: var(--surface);
-  border: 1px solid var(--border-accent);
+  border: 1px solid var(--border);
+  border-block-start: 3px solid var(--accent);
   box-shadow: var(--shadow-sm);
-  font-size: 0.92rem;
-  font-weight: 600;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-.skill-badge {
+.skill-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.skill-card-icon {
+  flex-shrink: 0;
   display: grid;
   place-items: center;
-  inline-size: 1.9rem;
-  block-size: 1.9rem;
-  border-radius: 0.4rem;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: var(--radius-sm);
   background-color: var(--tint-bg);
-  color: var(--accent-text);
-  font-size: 0.72rem;
+  color: var(--accent-text-sm);
+  font-size: 0.8rem;
   font-weight: 800;
 }
 
-/* ---------------- EXPERIÊNCIAS ---------------- */
+.skill-card-body {
+  min-inline-size: 0;
+}
+
+.skill-card-body h3 {
+  margin: 0 0 0.25rem;
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.skill-card-body p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+/* ==========================================================================
+   EXPERIÊNCIAS
+   ========================================================================== */
 .experience-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -574,32 +644,33 @@ a {
   box-shadow: var(--shadow-sm);
 }
 
-@media (min-width: 48rem) {
+@media (min-width: 50rem) {
   .experience-card {
-    grid-template-columns: 15rem 1fr;
-    align-items: center;
+    grid-template-columns: 17rem 1fr;
+    align-items: stretch;
   }
 }
 
 .experience-visual {
-  block-size: 100%;
-  min-block-size: 10.5rem;
   border-radius: var(--radius-sm);
-  background: linear-gradient(145deg, var(--tint-bg), var(--tint-strong));
+  overflow: hidden;
   border: 1px solid var(--border-accent);
-  display: grid;
-  place-items: center;
-  padding: 1.25rem;
+  background-color: var(--tint-bg);
+  aspect-ratio: 16 / 10;
 }
 
-.exp-badge-box {
-  display: grid;
-  place-items: center;
-  gap: 0.5rem;
-  text-align: center;
-  color: var(--accent-hover);
-  font-weight: 700;
-  font-size: 0.9rem;
+@media (min-width: 50rem) {
+  .experience-visual {
+    aspect-ratio: auto;
+    min-block-size: 13rem;
+  }
+}
+
+.experience-img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
 .experience-top {
@@ -622,7 +693,7 @@ a {
   border-radius: 999px;
   background-color: var(--tint-bg);
   border: 1px solid var(--border-accent);
-  color: var(--accent-text);
+  color: var(--accent-text-sm);
   font-size: 0.78rem;
   font-weight: 700;
 }
@@ -653,90 +724,146 @@ a {
   color: var(--accent);
 }
 
-/* ---------------- EDUCAÇÃO & GOSTOS ---------------- */
+/* ==========================================================================
+   MINHA FORMAÇÃO & MEUS GOSTOS
+   ========================================================================== */
 .two-col-section {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2.5rem;
+  gap: 2rem;
 }
 
-@media (min-width: 52rem) {
+@media (min-width: 54rem) {
   .two-col-section {
     grid-template-columns: 1fr 1fr;
-    gap: 2.5rem;
+    gap: 2rem;
   }
 }
 
-.stack-cards {
-  display: grid;
-  gap: 1rem;
-}
-
-.edu-card,
-.hobby-card {
-  display: flex;
-  align-items: flex-start;
-  gap: 1rem;
-  padding: 1.25rem;
-  border-radius: var(--radius-md);
-  background: var(--surface);
-  border: 1px solid var(--border-accent);
+.feature-panel {
+  padding: clamp(1.35rem, 3vw, 2rem);
+  border-radius: var(--radius-lg);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
   box-shadow: var(--shadow-sm);
 }
 
-.edu-icon {
+.feature-panel .section-title {
+  margin-block-end: 1.5rem;
+}
+
+/* Linha do tempo da Formação */
+.edu-timeline {
+  position: relative;
+  display: grid;
+  gap: 1.5rem;
+  padding-inline-start: 1.5rem;
+  border-inline-start: 2px solid var(--border-accent);
+}
+
+.timeline-item {
+  position: relative;
+  padding: 1.1rem 1.2rem;
+  border-radius: var(--radius-md);
+  background-color: var(--surface-muted);
+  border: 1px solid var(--border);
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 1.35rem;
+  inset-inline-start: -1.94rem;
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+  border-radius: 50%;
+  background-color: var(--accent);
+  border: 2px solid var(--surface);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.timeline-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-block-end: 0.3rem;
+}
+
+.timeline-head h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.edu-year {
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background-color: var(--tint-bg);
+  color: var(--accent-text-sm);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.timeline-place {
+  margin: 0 0 0.35rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.timeline-note {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+/* Cards de Gostos */
+.hobby-grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.hobby-feature-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.2rem;
+  border-radius: var(--radius-md);
+  background-color: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-inline-start: 4px solid var(--accent);
+}
+
+.hobby-medallion {
   flex-shrink: 0;
   display: grid;
   place-items: center;
-  inline-size: 2.6rem;
-  block-size: 2.6rem;
-  border-radius: var(--radius-sm);
+  inline-size: 3rem;
+  block-size: 3rem;
+  border-radius: 50%;
   background-color: var(--tint-bg);
-  color: var(--accent-text);
+  border: 1px solid var(--border-accent);
+  color: var(--accent-text-sm);
 }
 
-.edu-info {
-  flex: 1;
-  min-inline-size: 0;
-}
-
-.edu-head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 0.5rem;
-  margin-block-end: 0.2rem;
-}
-
-.edu-info h3 {
+.hobby-feature-card h3 {
   margin: 0 0 0.3rem;
   font-size: 1.05rem;
   font-weight: 700;
 }
 
-.edu-head h3 {
+.hobby-feature-card p {
   margin: 0;
-}
-
-.edu-year {
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--accent-text-sm);
-}
-
-.edu-info p {
-  margin: 0 0 0.3rem;
+  font-size: 0.9rem;
   color: var(--text-muted);
-  font-size: 0.92rem;
+  line-height: 1.5;
 }
 
-.edu-note {
-  font-size: 0.84rem;
-  color: var(--text-muted);
-}
-
-/* ---------------- CTA / CONTATO ---------------- */
+/* ==========================================================================
+   CONTATO / CTA
+   ========================================================================== */
 .cta-banner {
   display: flex;
   flex-wrap: wrap;
@@ -770,7 +897,9 @@ a {
   gap: 0.75rem;
 }
 
-/* ---------------- FOOTER ---------------- */
+/* ==========================================================================
+   RODAPÉ
+   ========================================================================== */
 .site-footer {
   border-block-start: 1px solid var(--border);
   padding-block: 1.5rem;
@@ -791,21 +920,153 @@ a {
   margin: 0;
 }
 
-.footer-inner a {
+.footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.footer-btn {
+  padding: 0.45rem 0.9rem;
+  font-size: 0.84rem;
+}
+
+.footer-top-link {
   font-weight: 600;
   text-decoration: none;
   color: var(--accent-text-sm);
 }
 
-.footer-inner a:hover {
+.footer-top-link:hover {
   text-decoration: underline;
 }
 
-/* ---------------- PRINT ---------------- */
+/* ==========================================================================
+   PÁGINAS INTERNAS (CURSOS & EXPERIÊNCIAS)
+   ========================================================================== */
+.page-hero {
+  padding-block: clamp(2.25rem, 4.5vw, 3.5rem);
+  background:
+    radial-gradient(circle at 85% 25%, rgba(234, 179, 8, 0.16), transparent 45%),
+    var(--bg);
+  border-block-end: 1px solid var(--border);
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-block-end: 1rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--accent-text-sm);
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.page-hero .hero-title {
+  font-size: clamp(1.9rem, 1.35rem + 2.2vw, 2.9rem);
+}
+
+.page-hero .hero-description {
+  margin-block-end: 0;
+}
+
+.panel-actions {
+  margin-block-start: 1.5rem;
+}
+
+.cards-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 48rem) {
+  .cards-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.detail-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  border-radius: var(--radius-md);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-block-start: 3px solid var(--accent);
+  box-shadow: var(--shadow-sm);
+}
+
+.detail-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.detail-card h3 {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 800;
+}
+
+.detail-card p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.94rem;
+}
+
+.detail-card-footer {
+  margin-block-start: auto;
+  padding-block-start: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* ==========================================================================
+   AJUSTES PARA TELAS PEQUENAS (CELULARES)
+   ========================================================================== */
+@media (max-width: 34rem) {
+  .header-inner {
+    gap: 0.5rem;
+  }
+
+  .header-cta span {
+    display: none;
+  }
+
+  .header-cta {
+    padding: 0.55rem 0.75rem;
+  }
+
+  .hero-actions .btn,
+  .cta-actions .btn,
+  .section-actions .btn {
+    inline-size: 100%;
+  }
+
+  .hobby-feature-card {
+    flex-direction: column;
+  }
+}
+
+/* ==========================================================================
+   IMPRESSÃO
+   ========================================================================== */
 @media print {
   .site-header,
   .hero-actions,
   .social-links,
+  .section-actions,
   .cta-actions,
   .site-footer a {
     display: none !important;

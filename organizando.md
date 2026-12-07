@@ -1,0 +1,5 @@
+Sou um profissional em início de carreira, com conhecimentos em tecnologia e ferramentas digitais, incluindo linguagens de programação como JavaScript e Python, desenvolvidos por meio de estudos e projetos práticos independentes. Possuo também domínio de ferramentas do pacote Microsoft Office, como Word, Excel e PowerPoint, além de conhecimentos básicos em desenvolvimento de jogos e lógica de programação.
+
+Apresento um perfil responsável, organizado, dedicado e comprometido com a qualidade das atividades que desempenho. Tenho facilidade para aprender, interesse constante em aprimorar minhas habilidades e disposição para adquirir novos conhecimentos e enfrentar desafios profissionais.
+
+Busco uma oportunidade que me permita desenvolver minhas competências, ampliar minha experiência e contribuir positivamente para o crescimento da equipe e da organização. Nos momentos livres, tenho interesse por música e prática de violão, atividade que também contribui para minha criatividade e disciplina.
