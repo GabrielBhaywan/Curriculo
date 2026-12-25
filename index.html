@@ -24,22 +24,7 @@
       </a>
 
       <nav class="site-nav" aria-label="Navegação principal">
-        <button
-          class="menu-button"
-          type="button"
-          popovertarget="site-menu"
-          popovertargetaction="toggle"
-          aria-controls="site-menu"
-        >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
-          </svg>
-          <span>Menu</span>
-        </button>
-
-        <ul id="site-menu" class="site-menu" popover="auto">
+        <ul id="site-menu" class="site-menu">
           <li><a href="#inicio" aria-current="page">Início</a></li>
           <li><a href="#sobre">Sobre</a></li>
           <li><a href="#competencias">Competências</a></li>
@@ -49,7 +34,7 @@
         </ul>
       </nav>
 
-      <a class="btn btn-primary header-cta" href="CurriculoPDF.pdf" download="CurriculoPDF.pdf">
+      <a class="btn btn-primary header-cta" href="CurriculoPDF.pdf" download="CurriculoPDF.pdf" aria-label="Baixar currículo em PDF">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
           <polyline points="7 10 12 15 17 10"></polyline>
@@ -65,8 +50,9 @@
     <section class="hero-section" id="inicio">
       <div class="container hero-grid">
         <div class="hero-content">
-          <h1 class="hero-title">
-            Olá, eu sou <span class="accent-text">Gabriel Bhaywan</span>
+          <h1 class="hero-title split-flap-title" data-split-flap>
+            <span class="split-flap-line">Olá, eu sou</span>
+            <span class="split-flap-line accent-text">Gabriel Bhaywan</span>
           </h1>
 
           <p class="hero-subtitle">
@@ -303,13 +289,15 @@
         <div class="experience-grid">
           <article class="experience-card">
             <div class="experience-visual">
-              <img
-                src="https://streetviewpixels-pa.googleapis.com/v1/thumbnail?panoid=Ry8qdq1lOkCqsHxwtL-4Uw&cb_client=search.gws-prod.grass&w=408&h=240&yaw=141.0349&pitch=0&thumbfov=100"
-                alt="Fachada do 2° Tabelionato de Notas de Santa Rita-PB"
-                class="experience-img"
-                loading="lazy"
-                onerror="this.src='media/2tnsantarita.png'; this.onerror=null;"
-              >
+              <div class="experience-illustration" role="img" aria-label="Ilustração de um edifício de cartório">
+                <svg viewBox="0 0 160 160" fill="none" aria-hidden="true">
+                  <path d="M22 62 80 30l58 32v8H22v-8Z" />
+                  <path d="M30 76h100v54H30zM22 138h116" />
+                  <path d="M44 81v43m24-43v43m24-43v43m24-43v43" />
+                  <path d="M74 46h12m-6-6v12" />
+                </svg>
+                <span>2º Tabelionato · Santa Rita</span>
+              </div>
             </div>
 
             <div class="experience-body">

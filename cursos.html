@@ -18,38 +18,17 @@
 
   <!-- CABEÇALHO / NAVEGAÇÃO -->
   <header class="site-header">
-    <div class="container header-inner">
+    <div class="container header-inner header-inner--compact">
       <a class="site-logo" href="index.html" aria-label="Gabriel Bhaywan — Início">
         GABRIEL<span class="logo-dot" aria-hidden="true">.</span>
       </a>
 
-      <nav class="site-nav" aria-label="Navegação principal">
-        <button
-          class="menu-button"
-          type="button"
-          popovertarget="site-menu"
-          popovertargetaction="toggle"
-          aria-controls="site-menu"
-        >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
-          </svg>
-          <span>Menu</span>
-        </button>
+      <a class="back-link btn btn-outline header-back" href="index.html">
+        <span aria-hidden="true">&larr;</span>
+        <span>Voltar ao início</span>
+      </a>
 
-        <ul id="site-menu" class="site-menu" popover="auto">
-          <li><a href="index.html">Início</a></li>
-          <li><a href="index.html#sobre">Sobre</a></li>
-          <li><a href="index.html#competencias">Competências</a></li>
-          <li><a href="experiencias.html">Experiências</a></li>
-          <li><a href="cursos.html" aria-current="page">Cursos</a></li>
-          <li><a href="index.html#contato">Contato</a></li>
-        </ul>
-      </nav>
-
-      <a class="btn btn-primary header-cta" href="CurriculoPDF.pdf" download="CurriculoPDF.pdf">
+      <a class="btn btn-primary header-cta" href="CurriculoPDF.pdf" download="CurriculoPDF.pdf" aria-label="Baixar currículo em PDF">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
           <polyline points="7 10 12 15 17 10"></polyline>
@@ -64,10 +43,6 @@
     <!-- CABEÇALHO DA PÁGINA -->
     <section class="page-hero">
       <div class="container">
-        <a class="back-link" href="index.html">
-          <span aria-hidden="true">&larr;</span>
-          <span>Voltar para o início</span>
-        </a>
         <h1 class="hero-title">
           Cursos e <span class="accent-text">Projetos</span>
         </h1>
