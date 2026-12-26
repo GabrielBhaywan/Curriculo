@@ -278,6 +278,8 @@ a {
    ========================================================================== */
 .hero-section {
   position: relative;
+  isolation: isolate;
+  overflow: hidden;
   padding-block: clamp(2.5rem, 5vw, 4.5rem);
   background:
     radial-gradient(circle at 85% 30%, rgba(234, 179, 8, 0.16), transparent 45%),
@@ -285,7 +287,57 @@ a {
     var(--bg);
 }
 
+.hero-bars {
+  position: absolute;
+  z-index: 0;
+  inset-block: 0;
+  inset-inline-end: 0;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-evenly;
+  gap: 1.1%;
+  inline-size: min(48%, 46rem);
+  overflow: hidden;
+  opacity: 0.68;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 24%, #000 100%);
+}
+
+.hero-bars span {
+  flex: 1 1 0;
+  max-inline-size: 2.7rem;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    transparent 2%,
+    rgba(234, 179, 8, 0.08) 22%,
+    rgba(234, 179, 8, 0.32) 43%,
+    rgba(255, 255, 255, 0.82) 51%,
+    rgba(250, 204, 21, 0.28) 59%,
+    rgba(234, 179, 8, 0.06) 82%,
+    transparent 100%
+  );
+  background-size: 100% 220%;
+  opacity: 0.35;
+  transform: scaleY(0.62);
+  animation: gradient-bar-wave 8s ease-in-out infinite;
+  animation-delay: var(--bar-delay, 0ms);
+}
+
+@keyframes gradient-bar-wave {
+  0%, 100% {
+    opacity: 0.28;
+    transform: translateY(-3%) scaleY(0.58);
+  }
+  50% {
+    opacity: 0.78;
+    transform: translateY(3%) scaleY(1);
+  }
+}
+
 .hero-grid {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: 1fr;
   gap: 2.5rem;
@@ -382,6 +434,11 @@ a {
 }
 
 @media (max-width: 55.99rem) {
+  .hero-bars {
+    inline-size: 70%;
+    opacity: 0.28;
+  }
+
   .hero-visual {
     display: none;
   }
@@ -646,6 +703,7 @@ a {
 }
 
 .experience-visual {
+  position: relative;
   display: grid;
   place-items: center;
   border-radius: 0;
@@ -673,6 +731,17 @@ a {
   font-weight: 700;
   letter-spacing: 0.02em;
   text-align: center;
+  pointer-events: none;
+}
+
+.experience-img {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
 .experience-illustration svg {
@@ -992,6 +1061,15 @@ a {
   pointer-events: none;
 }
 
+.page-hero .container {
+  animation: page-hero-enter 480ms cubic-bezier(.2,.7,.25,1) both;
+}
+
+@keyframes page-hero-enter {
+  from { opacity: 0; transform: translateY(0.5rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 .back-link {
   display: inline-flex;
   align-items: center;
@@ -1129,6 +1207,8 @@ a {
 @media (prefers-reduced-motion: reduce) {
   .experience-card,
   .detail-card { transition: none; }
+  .hero-bars span { animation: none; opacity: 0.32; transform: scaleY(0.7); }
+  .page-hero .container { animation: none; }
 }
 
 /* ==========================================================================

@@ -2,6 +2,17 @@ const siteMenu = document.getElementById("site-menu");
 const navLinks = siteMenu ? Array.from(siteMenu.querySelectorAll("a")) : [];
 const sectionLinks = navLinks.filter((link) => link.getAttribute("href")?.startsWith("#"));
 
+document.querySelectorAll(".experience-img").forEach((image) => {
+  const showFallback = () => {
+    const visual = image.closest(".experience-visual");
+    visual?.querySelector(".experience-illustration")?.removeAttribute("aria-hidden");
+    image.remove();
+  };
+
+  image.addEventListener("error", showFallback, { once: true });
+  if (image.complete && image.naturalWidth === 0) showFallback();
+});
+
 // Mantém a pílula ativa alinhada à seção visível na página inicial.
 const sections = sectionLinks
   .map((link) => document.getElementById(link.getAttribute("href").slice(1)))
