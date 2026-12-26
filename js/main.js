@@ -94,8 +94,20 @@ document.querySelectorAll("[data-particle-text]").forEach((label) => {
       context.fill();
     });
     frame += 1;
-    if (moving && frame < 90) raf = requestAnimationFrame(draw);
-    else raf = 0;
+    if (moving && frame < 90) {
+      raf = requestAnimationFrame(draw);
+    } else if (moving) {
+      particles.forEach((particle, index) => {
+        const destination = scattered
+          ? { x: particle.targetX, y: particle.targetY }
+          : targets[index];
+        particle.x = destination.x;
+        particle.y = destination.y;
+      });
+      draw();
+    } else {
+      raf = 0;
+    }
   };
 
   particles.forEach((particle) => {
@@ -118,6 +130,168 @@ document.querySelectorAll("[data-particle-text]").forEach((label) => {
     frame = 0;
     if (!raf) draw();
   });
+});
+
+// Smooth Cursor: trilha curta, elástica e mais fina sobre controles.
+const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+if (!motionPreference.matches && finePointer.matches) {
+  const canvas = document.createElement("canvas");
+  canvas.className = "smooth-cursor-canvas";
+  canvas.setAttribute("aria-hidden", "true");
+  document.body.append(canvas);
+  const context = canvas.getContext("2d");
+  const points = Array.from({ length: 28 }, () => ({ x: 0, y: 0, vx: 0, vy: 0 }));
+  let pointer = null;
+  let cursorScale = 1;
+  let pressed = false;
+  let animationFrame = 0;
+  let quietFrames = 0;
+
+  const resizeCursor = () => {
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(window.innerWidth * ratio);
+    canvas.height = Math.round(window.innerHeight * ratio);
+    context.setTransform(ratio, 0, 0, ratio, 0, 0);
+  };
+
+  const drawCursor = () => {
+    animationFrame = 0;
+    context.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    if (!pointer) return;
+
+    points.forEach((point, index) => {
+      const target = index === 0 ? pointer : points[index - 1];
+      const spring = index === 0 ? .4 : .32;
+      point.vx = (point.vx + (target.x - point.x) * spring) * .56;
+      point.vy = (point.vy + (target.y - point.y) * spring) * .56;
+      point.x += point.vx;
+      point.y += point.vy;
+    });
+
+    context.lineCap = "round";
+    context.shadowColor = "rgba(234, 179, 8, .38)";
+    context.shadowBlur = 5;
+    points.slice(1).forEach((point, index) => {
+      const progress = index / points.length;
+      context.beginPath();
+      context.moveTo(points[index].x, points[index].y);
+      context.lineTo(point.x, point.y);
+      context.lineWidth = (.65 + (1 - progress) * 8) * cursorScale * (pressed ? .75 : 1);
+      context.strokeStyle = `rgba(133, 100, 4, ${(1 - progress) * .36})`;
+      context.stroke();
+    });
+    context.shadowBlur = 0;
+
+    const energy = points.reduce((sum, point) => sum + Math.abs(point.vx) + Math.abs(point.vy), 0);
+    if (energy < .55) quietFrames += 1;
+    else quietFrames = 0;
+    if (quietFrames > 5) {
+      context.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      return;
+    }
+    animationFrame = requestAnimationFrame(drawCursor);
+  };
+
+  window.addEventListener("pointermove", (event) => {
+    if (!pointer) points.forEach((point) => { point.x = event.clientX; point.y = event.clientY; });
+    pointer = { x: event.clientX, y: event.clientY };
+    cursorScale = event.target.closest?.("a, button, input, textarea, select, [role='button']") ? .55 : 1;
+    quietFrames = 0;
+    if (!animationFrame) animationFrame = requestAnimationFrame(drawCursor);
+  }, { passive: true });
+  window.addEventListener("pointerdown", () => { pressed = true; });
+  window.addEventListener("pointerup", () => { pressed = false; });
+  window.addEventListener("pointerleave", () => {
+    pointer = null;
+    if (animationFrame) cancelAnimationFrame(animationFrame);
+    animationFrame = 0;
+    context.clearRect(0, 0, window.innerWidth, window.innerHeight);
+  });
+  window.addEventListener("resize", resizeCursor, { passive: true });
+  resizeCursor();
+}
+
+// Dotted Waves: grade de pontos em ondas suaves com ondulação sob o ponteiro.
+document.querySelectorAll(".hero-geometry").forEach((surface) => {
+  const canvas = document.createElement("canvas");
+  canvas.className = "dotted-wave-canvas";
+  canvas.setAttribute("aria-hidden", "true");
+  surface.append(canvas);
+  const context = canvas.getContext("2d");
+  if (!context) return;
+
+  const hero = surface.closest(".page-hero");
+  const prefersStill = motionPreference.matches;
+  const spacing = 21;
+  const splashes = [];
+  let width = 0;
+  let height = 0;
+  let ratio = 1;
+  let frame = 0;
+  let wake = null;
+
+  const resizeWave = () => {
+    const bounds = surface.getBoundingClientRect();
+    width = bounds.width;
+    height = bounds.height;
+    ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+    context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    if (prefersStill) paintWave(0);
+    else if (!frame) frame = requestAnimationFrame(paintWave);
+  };
+
+  const paintWave = (time) => {
+    frame = 0;
+    context.clearRect(0, 0, width, height);
+    for (let y = 10; y < height; y += spacing) {
+      for (let x = 10; x < width; x += spacing) {
+        const wave = Math.sin((x + y * .42) * .021 - time * .00062)
+          + .38 * Math.sin((x * .62 - y) * .017 + time * .00043);
+        let lift = wave * 6;
+
+        if (wake) {
+          const dx = x - wake.x;
+          const dy = y - wake.y;
+          const distance = Math.hypot(dx, dy);
+          const fade = Math.exp(-Math.max(0, time - wake.time) / 850);
+          lift += Math.sin(distance * .075 - time * .009) * Math.exp(-distance / 105) * fade * 8;
+        }
+
+        for (let index = splashes.length - 1; index >= 0; index -= 1) {
+          const splash = splashes[index];
+          const age = time - splash.time;
+          if (age > 1500) { splashes.splice(index, 1); continue; }
+          const distance = Math.hypot(x - splash.x, y - splash.y);
+          lift += Math.sin(distance * .065 - age * .012) * Math.exp(-age / 700) * 5;
+        }
+
+        const depth = (wave + 1.4) / 2.8;
+        const radius = .7 + Math.max(0, Math.min(1, depth)) * 1.35;
+        const opacity = .12 + Math.max(0, Math.min(1, depth)) * .24;
+        context.fillStyle = `rgba(133, 100, 4, ${opacity})`;
+        context.beginPath();
+        context.arc(x, y + lift, radius, 0, Math.PI * 2);
+        context.fill();
+      }
+    }
+    if (!prefersStill) frame = requestAnimationFrame(paintWave);
+  };
+
+  hero?.addEventListener("pointermove", (event) => {
+    const bounds = surface.getBoundingClientRect();
+    wake = { x: event.clientX - bounds.left, y: event.clientY - bounds.top, time: performance.now() };
+  }, { passive: true });
+  hero?.addEventListener("click", (event) => {
+    const bounds = surface.getBoundingClientRect();
+    splashes.push({ x: event.clientX - bounds.left, y: event.clientY - bounds.top, time: performance.now() });
+  });
+
+  if ("ResizeObserver" in window) new ResizeObserver(resizeWave).observe(surface);
+  else window.addEventListener("resize", resizeWave, { passive: true });
+  resizeWave();
 });
 
 document.querySelectorAll(".experience-img").forEach((image) => {
