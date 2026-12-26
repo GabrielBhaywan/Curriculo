@@ -20,7 +20,7 @@
   <header class="site-header">
     <div class="container header-inner header-inner--compact">
       <a class="site-logo" href="index.html" aria-label="Gabriel Bhaywan — Início">
-        GABRIEL<span class="logo-dot" aria-hidden="true">.</span>
+        <span class="particle-logo" data-particle-text>GABRIEL</span><span class="logo-dot" aria-hidden="true">.</span>
       </a>
 
       <a class="back-link btn btn-outline header-back" href="index.html">
@@ -42,6 +42,17 @@
   <main id="conteudo-principal">
     <!-- CABEÇALHO DA PÁGINA -->
     <section class="page-hero">
+      <div class="hero-geometry" aria-hidden="true">
+        <span class="geo-shape geo-circle"></span><span class="geo-shape geo-diamond"></span>
+        <span class="geo-shape geo-ring"></span><span class="geo-shape geo-triangle"></span>
+        <span class="geo-shape geo-square"></span><span class="geo-shape geo-circle geo-circle-small"></span>
+        <span class="falling-dot" style="--fall-x: 8%; --fall-delay: -1s; --fall-duration: 7s; --fall-size: .38rem"></span>
+        <span class="falling-dot" style="--fall-x: 23%; --fall-delay: -5s; --fall-duration: 9s; --fall-sway: -1rem"></span>
+        <span class="falling-dot" style="--fall-x: 42%; --fall-delay: -3s; --fall-duration: 8s; --fall-size: .32rem"></span>
+        <span class="falling-dot" style="--fall-x: 59%; --fall-delay: -7s; --fall-duration: 10s; --fall-sway: -1.3rem"></span>
+        <span class="falling-dot" style="--fall-x: 76%; --fall-delay: -2s; --fall-duration: 8.5s; --fall-size: .55rem"></span>
+        <span class="falling-dot" style="--fall-x: 91%; --fall-delay: -6s; --fall-duration: 9.5s"></span>
+      </div>
       <div class="container">
         <h1 class="hero-title">
           Cursos e <span class="accent-text">Projetos</span>
@@ -63,6 +74,17 @@
         <div class="edu-timeline">
           <article class="timeline-item">
             <div class="timeline-head">
+              <h3>Ensino Médio Completo</h3>
+              <span class="edu-year">2026</span>
+            </div>
+            <p class="timeline-place">ECIT Enéas Carvalho</p>
+            <p class="timeline-note">
+              Conclusão do Ensino Médio integrado ao curso técnico, fortalecendo organização, trabalho em equipe e raciocínio lógico.
+            </p>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-head">
               <h3>Técnico em Informática</h3>
               <span class="edu-year">2026</span>
             </div>
@@ -74,13 +96,37 @@
 
           <article class="timeline-item">
             <div class="timeline-head">
-              <h3>Ensino Médio Completo</h3>
+              <h3>Projeto de Sistemas Web</h3>
               <span class="edu-year">2026</span>
             </div>
-            <p class="timeline-place">ECIT Enéas Carvalho</p>
+            <p class="timeline-place">Certificado · 30 horas</p>
             <p class="timeline-note">
-              Conclusão do Ensino Médio integrado ao curso técnico, fortalecendo organização, trabalho em equipe e raciocínio lógico.
+              Curso concluído entre 20 de março e 22 de abril de 2026, com aproveitamento registrado no certificado.
             </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section certificate-carousel-section section-tinted" aria-labelledby="cert-carousel-title">
+      <div class="container">
+        <p class="eyebrow">DOCUMENTO</p>
+        <h2 id="cert-carousel-title" class="section-title">Certificado <span class="accent-text">Projeto de Sistemas Web</span></h2>
+        <div class="certificate-concave" role="group" aria-label="Carrossel ilustrativo de certificados; o certificado central mostra frente e verso">
+          <article class="certificate-slide certificate-slide--left" aria-label="Modelo ilustrativo de certificado">
+            <div class="illustrative-certificate"><span class="illustrative-seal">✦</span><strong>Certificado</strong><span>Modelo ilustrativo</span><i></i><i></i><i></i></div>
+            <span class="certificate-caption">Modelo ilustrativo</span>
+          </article>
+          <article class="certificate-slide certificate-slide--center">
+            <div class="certificate-turner" aria-label="Frente e verso do certificado Projeto de Sistemas Web">
+              <div class="certificate-face certificate-face--front"><img src="media/certificados/PSWfrete.png" alt="Frente do certificado de Projeto de Sistemas Web" loading="lazy"></div>
+              <div class="certificate-face certificate-face--back"><img src="media/certificados/PSWcostas.png" alt="Verso do certificado de Projeto de Sistemas Web" loading="lazy"></div>
+            </div>
+            <span class="certificate-caption">Frente e verso · Projeto de Sistemas Web</span>
+          </article>
+          <article class="certificate-slide certificate-slide--right" aria-label="Modelo ilustrativo de certificado">
+            <div class="illustrative-certificate illustrative-certificate--alt"><span class="illustrative-seal">✧</span><strong>Formação</strong><span>Modelo ilustrativo</span><i></i><i></i><i></i></div>
+            <span class="certificate-caption">Modelo ilustrativo</span>
           </article>
         </div>
       </div>
